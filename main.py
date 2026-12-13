@@ -1,5 +1,5 @@
-import glob
 
+import glob
 from collections import Counter, defaultdict, deque
 file, = glob.glob('/input/*')
 for line in glob.re.findall(r'\D+\n', open(file).read()):
