@@ -1,6 +1,17 @@
 import glob
-a, = glob.glob('/input/*')
-for b in glob.re.findall(r'\D+\n', open(a).read()):
-    c = b.find('\n', 1);f = b.find('E');g = {b.find('S')};n = 0;d = {i for i, j in enumerate(b) if j > '-'}
-    while f not in g and g:d -= g;n += 1;g = d&{i+j for i in g for j in (1, -1, c, -c)}
-    print(n if f in g else -1, file=open(a.replace('in', 'out'), 'a'))
+
+from collections import Counter, defaultdict, deque
+file, = glob.glob('/input/*')
+for line in glob.re.findall(r'\D+\n', open(file).read()):
+        values = line.find('\n', 1)
+        start = line.find('S')
+        dist = [-1] * len(line)
+        dist[start] = 0
+        queue = deque([start])
+        while queue:
+            node = queue.popleft()
+            for nxt in node + values, node - values, node + 1, node -1:
+             if nxt in range(len(line)) and line[nxt]> '-'and dist[nxt] == -1:
+                    dist[nxt] = dist[node] + 1
+                    queue.append(nxt)
+        print(dist[line.find('E')], file=open(file.replace('in','out'),'a'))
